@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Getting It Right, Under Constraint</title>
+<title>Getting It Right, Under Constraint: Evaluating and Improving LLM Creativity</title>
+<meta name="description" content="We evaluate LLM creativity as constrained problem solving on two math benchmarks and improve it with a proposer–composer harness.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Getting It Right, Under Constraint: Evaluating and Improving LLM Creativity">
+<meta property="og:description" content="We evaluate LLM creativity as constrained problem solving on two math benchmarks and improve it with a proposer–composer harness.">
+<meta property="og:url" content="https://llm-creativity.github.io/">
+<meta name="twitter:card" content="summary">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -546,7 +552,7 @@
   .tv th:first-child, .tv td:first-child { text-align: left; }
   #pchbox .tv { width: auto; min-width: 62%; margin: 0 auto; }
   #dratbox .tv { font-size: 12.5px; } #dratbox .tv th, #dratbox .tv td { padding: 3px 4px; } #dratbox .tv thead th { font-size: 12px; } #dratbox .tv .ch { font-size: 10px; margin-right: 2px; }
-  #gridbox .tv { font-size: 12.5px; } #gridbox .tv th, #gridbox .tv td { padding: 2px 4px; } #gridbox .tv thead th { font-size: 12.5px; } #gridbox .tv .ch { font-size: 10px; margin-right: 2px; } #gridbox .tv .n { font-size: 10px; }
+  #gridbox .tv { font-size: 12.5px; } #gridbox .tv th, #gridbox .tv td { padding: 2px 2px; } #gridbox .tv .gap { width: 10px; } #gridbox .tv thead th { font-size: 12.5px; } #gridbox .tv .ch { font-size: 10px; margin-right: 2px; } #gridbox .tv .n { font-size: 10px; }
   .gridbox {
     max-width: 1000px; margin: 26px auto 0; padding: 22px 26px 20px;
     background: #ffffff;
@@ -1322,9 +1328,8 @@
               <h3>Character</h3>
               <span class="con-sub">form constraint</span>
             </div>
-            <p>Forbids one character from the problem statement: its variable (the <i>x</i> in “solve for <i>x</i>”),
-              or its most frequent character when it has no variable. A form constraint, shown to make human writing
-              more creative.</p>
+            <p>Forbids one character: the problem’s variable (the <i>x</i> in “solve for <i>x</i>”), or a frequent
+              letter when it has no variable. A form constraint, shown to make human writing more creative.</p>
           </div>
           <div class="con-face con-back">
             <div class="con-top"><span class="con-ico" aria-hidden="true"><!-- the letter x with a ban badge --><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><text x="10" y="16.5" font-size="19" font-family="Georgia,serif" font-style="italic" font-weight="700" text-anchor="middle" fill="#fff" stroke="none">x</text><circle cx="18.6" cy="18.6" r="5.4" fill="#fff" stroke="none"/><circle cx="18.6" cy="18.6" r="3.3" stroke="#1f8a8a" stroke-width="1.6"/><path d="M16.3 20.9l4.6-4.6" stroke="#1f8a8a" stroke-width="1.6"/></svg></span><h3>Character</h3></div>
@@ -1338,7 +1343,7 @@
     <!-- interactive constraint grid -->
     <div class="gridbox" id="gridbox">
       <div class="grid-head">
-        <div class="grid-title">LLMs struggle to solve simple tasks when combined with constraints</div>
+        <div class="grid-title">LLMs struggle to solve problems once constraints are added</div>
         <div class="seg" id="grid-bench" role="tablist" aria-label="Benchmark"></div>
       </div>
       <p class="chart-hint">Switch the constraints on and off to move through the eight conditions.</p>
@@ -1422,8 +1427,8 @@
     <div class="narrow" style="text-align:center">
       <h2>Solution-preserving perturbations</h2>
       <p>We vary incidental numbers or objects while keeping the conventional route open. On OMEGA, replacing the
-        numbers alone costs models 8.9 to 15.2 points of accuracy, and a single problem swings by up to 15.2 points
-        across its variants. Every variant keeps the solution, so a benchmark that scores each problem once, in one wording
+        numbers alone costs models 6.1 to 12.3 points of accuracy, and a problem’s accuracy varies across its variants
+        with a standard deviation of up to 15.2 points. Every variant keeps the solution, so a benchmark that scores each problem once, in one wording
         and from one sample, cannot separate creativity from sensitivity to the wording or the sample. Our evaluation compares each problem with
         its own constrained version and tests the paired difference, so we measure the cost of the constraint alone: how
         well a model solves once the conventional route is closed.</p>
@@ -1569,7 +1574,7 @@
 
     <div class="gridbox" id="pchbox">
       <div class="grid-head">
-        <div class="grid-title">Improved creativity transfers to math-constrained problem solving</div>
+        <div class="grid-title">Improved creativity transfers to constrained math problem solving</div>
         <div class="seg" id="pch-mode" role="tablist" aria-label="Proposer mode"></div>
       </div>
       <p class="chart-hint">Choose a proposer mode; hover a bar for its value.</p>
@@ -1620,7 +1625,7 @@
   author = {Dehghanighobadi, Zahra and Rue{\ss}, Kilian and Tuominen, Jarno and
             Eger, Steffen and Hertrich, Christoph and Asano, Yuki M.},
   year   = {2026},
-  note   = {Under review}
+  note   = {Preprint}
 }</pre>
     </div>
   </section>
